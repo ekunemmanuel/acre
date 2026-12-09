@@ -1,0 +1,191 @@
+:root {
+  color-scheme: light;
+  --page: #eceeea;
+  --surface: #f6f7f5;
+  --raised: #ffffff;
+  --line: #d9ddd6;
+  --ink: #171b1e;
+  --ink-2: #565e63;
+  --yours: #2f74c0;
+  --yours-ink: #ffffff;
+  --safe: #0f9d78;
+  --safe-ink: #06120e;
+  --check: #d99a1c;
+  --check-ink: #171003;
+  --elsewhere: #8d9894;
+  --elsewhere-ink: #0f1413;
+  --keep: #d0d5d2;
+  --keep-ink: #23292c;
+  --frame: 16%;
+  --danger: #b92f30;
+  --button: #176a53;
+  --button-ink: #ffffff;
+  --shadow: 0 12px 40px rgb(20 30 25 / 0.22);
+  font:
+    13px/1.45 system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+/* Set by lib/theme.ts, which also follows the computer on Auto. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e1113;
+  --surface: #14171a;
+  --raised: #1d2226;
+  --line: #2c3338;
+  --ink: #eceeed;
+  --ink-2: #9ba4a8;
+  --yours: #3f7fc4;
+  --yours-ink: #05090d;
+  --safe: #1fa37e;
+  --safe-ink: #04100c;
+  --check: #c98a14;
+  --check-ink: #120c01;
+  --elsewhere: #7b878e;
+  --elsewhere-ink: #080b0d;
+  --keep: #343b41;
+  --keep-ink: #e0e4e5;
+  --frame: 24%;
+  --danger: #f07a7a;
+  --button: #1fa37e;
+  --button-ink: #04100c;
+  --shadow: 0 12px 40px rgb(0 0 0 / 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+#app {
+  height: 100vh;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+h2 {
+  font-size: 15px;
+}
+h3 {
+  font-size: 13px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 12px;
+  background: var(--raised);
+}
+button:hover:not(:disabled) {
+  border-color: var(--ink-2);
+}
+button:disabled {
+  opacity: 0.45;
+}
+button.primary {
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--button-ink);
+  font-weight: 600;
+}
+button.danger {
+  color: var(--danger);
+}
+button.plain {
+  background: none;
+  border-color: transparent;
+  padding: 3px 7px;
+}
+button.plain:hover:not(:disabled) {
+  background: var(--raised);
+  border-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--yours);
+  outline-offset: 2px;
+}
+input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--button);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+}
+
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

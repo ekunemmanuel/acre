@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Acre for Chrome",
+  "version": "0.1.0",
+  "description": "See which tabs you haven't used, and put them to sleep to free memory.",
+  "minimum_chrome_version": "121",
+  "permissions": ["tabs"],
+  "action": { "default_popup": "popup.html", "default_title": "Acre: sleeping tabs" },
+  "icons": { "128": "icon.png" }
+}

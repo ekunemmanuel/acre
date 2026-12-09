@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#f6f7f5, #14171a);
+  --line: light-dark(#d9ddd6, #2c3338);
+  --ink: light-dark(#171b1e, #eceeed);
+  --ink-2: light-dark(#565e63, #9ba4a8);
+  --button: light-dark(#176a53, #1fa37e);
+  --button-ink: light-dark(#ffffff, #04100c);
+}
+body {
+  width: 380px;
+  margin: 0;
+  padding: 14px;
+  box-sizing: border-box;
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+h1 {
+  margin: 0;
+  font-size: 15px;
+}
+p {
+  margin: 4px 0 10px;
+  color: var(--ink-2);
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 10px;
+  background: none;
+}
+button:hover {
+  border-color: var(--ink-2);
+}
+#all {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 7px;
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--button-ink);
+  font-weight: 600;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 380px;
+  overflow-y: auto;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+li div {
+  flex: 1;
+  min-width: 0;
+}
+li span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note {
+  color: var(--ink-2);
+}
+[hidden] {
+  display: none;
+}

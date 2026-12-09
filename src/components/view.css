@@ -1,0 +1,151 @@
+.storage,
+.memory {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 16px;
+}
+.top {
+  min-height: 34px;
+  gap: 12px;
+}
+.disk,
+.used {
+  width: 320px;
+  max-width: 320px;
+}
+.disk {
+  margin-right: auto;
+}
+.bar {
+  height: 5px;
+  margin-top: 4px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar div {
+  height: 100%;
+  background: var(--ink-2);
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+.tabs button {
+  border-color: transparent;
+  background: none;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--raised);
+  border-color: var(--line);
+  font-weight: 600;
+}
+.middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  text-align: center;
+}
+.intro {
+  max-width: 440px;
+}
+.work {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 16px;
+}
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+.trail {
+  gap: 2px;
+  min-width: 0;
+}
+.trail [aria-current] {
+  font-weight: 600;
+}
+.when {
+  flex: none;
+  white-space: nowrap;
+}
+.canvas {
+  flex: 1;
+  min-height: 0;
+}
+.legend {
+  gap: 16px;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.card {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+}
+.name {
+  overflow-wrap: anywhere;
+}
+.big {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.steps {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--surface);
+}
+.spinner.large {
+  font-size: 26px;
+  color: var(--ink-2);
+}
+.actions {
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+aside h3 {
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+}
+.entry.on {
+  background: var(--raised);
+  border-color: var(--line);
+}
+.locked button {
+  color: var(--ink);
+  text-decoration: underline;
+  padding: 0;
+}

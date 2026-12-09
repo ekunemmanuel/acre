@@ -1,0 +1,71 @@
+[package]
+name = "acre"
+version = "0.1.0"
+description = "See what fills your computer's storage and memory, and safely clear what you don't need"
+authors = []
+edition = "2024"
+rust-version = "1.92"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.13.0", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-dialog = "2"
+rayon = "1"
+sysinfo = { version = "0.38.4", default-features = false, features = ["system"] }
+postcard = { version = "1.2.0", features = ["use-std"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+objc2 = "0.6.5"
+objc2-foundation = "0.3.2"
+objc2-app-kit = "0.3.2"
+core-graphics = "0.25.0"
+core-foundation = "0.10.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+  "Wdk_System_SystemInformation",
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Media_Audio",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_Networking_WinSock",
+  "Win32_Security_Authorization",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Registry",
+  "Win32_System_Services",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
+  "Win32_System_WindowsProgramming",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_Shell_PropertiesSystem",
+  "Win32_UI_WindowsAndMessaging",
+] }
+windows-core = "0.62.2"
+windows-registry = "0.6.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+# Scanning millions of files is slow without optimisation, even in development.
+[profile.dev]
+opt-level = 1
+# With optimisation on, this step left missing symbols after incremental rebuilds.
+lto = "off"
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

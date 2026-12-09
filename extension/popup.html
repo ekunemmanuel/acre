@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Acre for Chrome</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="summary">Reading your tabs…</h1>
+      <p>
+        A sleeping tab stays where it is and reloads when you click it. Anything typed but not saved
+        in it is lost.
+      </p>
+      <button id="all" hidden></button>
+    </header>
+    <ul id="list"></ul>
+    <p id="error" role="alert" hidden></p>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
